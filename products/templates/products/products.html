@@ -1,1 +1,25 @@
 {% extends "../base.html" %}
+{% load static %}
+
+{% block content %}
+    <main class="border border-danger container">
+        <h1>Hello world</h1>
+        <h3>This is the products page.</h3>
+
+        <div class="">
+            <ul>
+                {% for product in products  %}
+                    <li>
+                        <h5>{{ product.pk }}</h5>
+                        <h3>{{ product.name }}</h3>
+                        <p>{{product.description}}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </main>
+{% endblock  %}
+
+
+
+

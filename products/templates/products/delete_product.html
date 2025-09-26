@@ -1,0 +1,18 @@
+{% extends "../base.html" %}
+{% load static %}
+
+{% block content %}
+    <main class="border border-danger container">
+        <h1>Delete A Product</h1>
+        <h3>This is the DELETE PRODUCT page.</h3>
+        <p>Are you sure you wnat to delete "{{product.name}}"?</p>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+    </main>
+{% endblock  %}
+
+
+
+

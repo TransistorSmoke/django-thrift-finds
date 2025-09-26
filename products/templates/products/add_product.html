@@ -1,0 +1,20 @@
+{% extends "../base.html" %}
+{% load static %}
+
+{% block content %}
+    <main class="border border-danger container">
+        <h1>Add A Product</h1>
+        <h3>This is the ADD PRODUCT page.</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p}}
+            <button type="submit">Save</button>
+        </form>
+
+    </main>
+{% endblock  %}
+
+
+
+
