@@ -41,7 +41,7 @@ from django.contrib.auth import logout
 
 
 # Created reusable method to change input type of date_purchased and date_sold into a datepicker
-class DateInputWidgetMixin:
+class InputWidgetStructureMixin:
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
 
@@ -70,7 +70,7 @@ class ProductListView(ListView):
         return Product.objects.filter(creator=self.request.user).order_by("-created")
 
 # class ProductCreateView(DateInputWidgetMixin, LoginRequiredMixin, CreateView):
-class ProductCreateView(DateInputWidgetMixin, CreateView):
+class ProductCreateView(InputWidgetStructureMixin, CreateView):
     template_name = "products/add_product.html"
     model = Product
     fields = [
@@ -92,7 +92,7 @@ class ProductCreateView(DateInputWidgetMixin, CreateView):
         return super().form_valid(form)
 
 # class ProductUpdateView(DateInputWidgetMixin, LoginRequiredMixin, UpdateView):
-class ProductUpdateView(DateInputWidgetMixin, UpdateView):
+class ProductUpdateView(InputWidgetStructureMixin, UpdateView):
     template_name = "products/update_product.html"
     model = Product
     fields = [

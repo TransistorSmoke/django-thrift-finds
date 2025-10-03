@@ -1,11 +1,13 @@
 {% extends "../base.html" %}
+{% load static %}
 
 {% block content %}
     <main class="container">
-        <h1>Add A Product</h1>
-        <h3>This is the ADD PRODUCT page.</h3>
+        <div class="d-flex flex-column align-items-center my-5">
+            <h1>Add A Product</h1>
+        </div>
 
-        <div class="container border border-danger ">
+        <div class="mx-auto col-sm-6">
             <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {% for field in form %}
@@ -14,9 +16,8 @@
                         {{ field }}
                     </div>
                 {% endfor %}
-                <div class="d-flex justify-content-center">
-
-                    <button type="submit" class="btn btn-primary btn-lg w-25">Save</button>
+                <div class="d-flex justify-content-center my-5">
+                    <button type="submit" class="btn btn-primary btn-md w-100">Save</button>
                 </div>
             </form>
         </div>

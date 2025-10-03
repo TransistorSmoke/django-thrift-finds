@@ -5,8 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lumen/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{% static 'css/output.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lux/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{% static 'css/custom.css' %}">
     <title>{% block title %}Thrift Finds{% endblock %}</title>
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
@@ -27,10 +26,10 @@
                         </li>
                         {% if user.is_authenticated %}
                         <li class="nav-item me-3">
-                            <a class="nav-link" href="#">VIEW PRODUCTS</a>
+                            <a class="nav-link" href="{% url 'products' %}">VIEW PRODUCTS</a>
                         </li>
                         <li class="nav-item me-3">
-                            <a class="nav-link" href="#">ADD PRODUCT</a>
+                            <a class="nav-link" href="{% url 'add_product' %}">ADD PRODUCT</a>
                         </li>
                         {% endif %}
                         <li class="nav-item">
