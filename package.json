@@ -1,0 +1,17 @@
+{
+  "name": "thriftfinds",
+  "version": "1.0.0",
+  "description": "Thrift Finds is a Django web application designed to showcase and manage thrift products. This project allows users to view and add products, providing a simple and user-friendly interface.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "tailwindcss": "^4.1.13"
+  }
+}

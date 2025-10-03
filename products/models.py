@@ -1,6 +1,8 @@
 from django.db import models
-from django.utils import timezone
+from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
+from django.utils.text import slugify
+import itertools
 
 class Product(models.Model):
     class Status(models.TextChoices):
@@ -14,7 +16,7 @@ class Product(models.Model):
 
     name = models.CharField(max_length=250, db_index=True)
     description = models.TextField(blank=True)
-    slug = models.CharField(max_length=250, unique=True)
+    slug = models.CharField(max_length=250, unique=True, blank=True)
     buying_price = models.DecimalField(max_digits=5, decimal_places=2, blank=True)
     date_purchased = models.DateField(blank=True, null=True)
     image = models.ImageField(
@@ -31,6 +33,20 @@ class Product(models.Model):
 
     created = models.DateTimeField(auto_now_add=True)
     updated=models.DateTimeField(auto_now=True)
+    creator=models.ForeignKey(User, on_delete=models.CASCADE, related_name="products", default=User, null=True)
 
     def __str__(self):
         return self.name
+
+    # Overrides save method of product model, fix issue of getting blank slug when saving new product
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.name)
+            slug = base_slug
+            for i in itertools.count(1):
+                if not Product.objects.filter(slug=slug).exists():
+                    break
+                slug = f"{base_slug}-{i}"
+            self.slug = slug
+        super().save(*args, **kwargs)
+

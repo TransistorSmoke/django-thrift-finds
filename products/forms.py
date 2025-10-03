@@ -11,7 +11,6 @@ class CreateProductForm(forms.Form):
         LIKE_NEW = 'LN', 'Like New'
         USED = 'UD', 'Used'
 
-
     name = forms.CharField(max_length=250)
     description = forms.CharField(widget=forms.Textarea)
     buying_price = forms.CharField(widget=forms.NumberInput)
