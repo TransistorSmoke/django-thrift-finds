@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from . models import Product
 # from . forms import CreateProductForm
-from django.views.generic import CreateView, ListView, UpdateView, DeleteView
+from django.views.generic import DetailView, CreateView, ListView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from django import forms
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -40,6 +40,9 @@ from django.contrib.auth import logout
 #     return render(request, "products/add_product.html", {"form": form})
 
 
+# CLASS-BASED VIEWS
+# --------------------
+
 # Created reusable method to change input type of date_purchased and date_sold into a datepicker
 class InputWidgetStructureMixin:
     def get_form(self, form_class=None):
@@ -58,6 +61,16 @@ class InputWidgetStructureMixin:
         form.fields["description"].widget = forms.Textarea(attrs={"class": "form-control", "rows": 3})
 
         return form
+
+class ProductDetailView(DetailView):
+    template_name = "products/product_detail.html"
+    model = Product
+    context_object_name = "product"
+    queryset = Product.objects.all()
+
+    # def get_object(self):
+    #     obj = super().get_object()
+    #     return obj
 
 # class ProductListView(LoginRequiredMixin, ListView):
 class ProductListView(ListView):

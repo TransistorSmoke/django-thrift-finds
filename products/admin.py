@@ -9,5 +9,5 @@ from . models import Product
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('name',)}
-    list_filter = ("status", "condition")
+    list_filter = ("status", "condition", "creator")
     date_hierarchy = "created"

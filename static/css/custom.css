@@ -2,3 +2,8 @@
     font-weight: bold;
     text-transform: uppercase;
 }
+
+.product-item {
+    border: 2px solid #eee;
+    border-radius: 4px;
+}

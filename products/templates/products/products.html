@@ -2,20 +2,41 @@
 {% load static %}
 
 {% block content %}
-    <main class="border border-danger container">
-        <h1>Hello world</h1>
-        <h3>This is the products page.</h3>
-
-        <div class="">
-            <ul>
+    <main class="container">
+        <div class="d-flex flex-column align-items-center my-5">
+            <h1>All Products</h1>
+        </div>
+        <div class="container">
+            {% comment %} LIST VIEW {% endcomment %}
+            {% comment %} <ul class="list-group">
                 {% for product in products  %}
-                    <li>
-                        <h5>{{ product.pk }}</h5>
+                    <li class="list-group-item ">
                         <h3>{{ product.name }}</h3>
                         <p>{{ product.description }}</p>
                     </li>
                 {% endfor %}
-            </ul>
+            </ul> {% endcomment %}
+
+
+            {% comment %} CARD VIEW {% endcomment %}
+
+
+            <div class="row">
+                {% for product in products  %}
+                    <div class="col-md-4 col-sm-6 mb-3 mx-2 g-0 product-item shadow-sm p-1bg-body-tertiary rounded">
+                        <a href="{{ product.get_absolute_url }}" class="text-decoration-none">
+                            <div class="card h-100">
+                                {% comment %} <img src="{{product.image.url}}" class="card-img-top" alt="" style="height: 200px; object-fit: cover;"> {% endcomment %}
+                                <img src="{{product.image.url}}" class="card-img-top" alt="{{product.name}}" height="300">
+                                <div class="card-body d-flex flex-column">
+                                    <h4 class="card-title">{{ product.name }}</h4>
+                                    <p class="card-text flex-grow-1">{{ product.description}}</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
         </div>
     </main>
 {% endblock  %}

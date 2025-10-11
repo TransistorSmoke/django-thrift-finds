@@ -39,8 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sites",
-    "products", # Django app"
-    "crispy_forms",
+    "products", # Django app
 ]
 
 MIDDLEWARE = [

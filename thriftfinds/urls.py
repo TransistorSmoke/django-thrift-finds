@@ -12,7 +12,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("products/", include("products.urls")),
     path("account/", include("account.urls")),
-    path("", RedirectView.as_view(pattern_name="products"))
+    path("", RedirectView.as_view(pattern_name="dashboard"))
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

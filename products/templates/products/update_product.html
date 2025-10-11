@@ -2,15 +2,32 @@
 {% load static %}
 
 {% block content %}
-    <main class="border border-danger container">
-        <h1>Update A Product</h1>
-        <h3>This is the UPDATE PRODUCT page.</h3>
+    <main class="container">
+        <div class="d-flex flex-column align-items-center my-5">
+            <h1>Update A Product</h1>
+        </div>
 
-        <form method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
-            {{ form.as_p}}
-            <button type="submit">Update</button>
-        </form>
+
+        <div class="mx-auto col-sm-6">
+             <h3>{{form.instance.name}}</h3>
+             <div class="shadow-sm p-1 mb-5 bg-body-tertiary rounded">
+
+                 <img src="{{ form.instance.image.url }}" style="max-width: 100%; height: auto;">
+             </div>
+
+             <form method="POST" enctype="multipart/form-data">
+                 {% csrf_token %}
+                 {{ form.as_p}}
+
+                <div class="d-flex justify-content-center my-5">
+                    <button type="submit" class="btn btn-primary btn-md w-100">Update</button>
+                </div>
+             </form>
+         </div>
+
+
+
+
 
     </main>
 {% endblock  %}

@@ -1,22 +1,32 @@
 {% extends "base.html" %}
-
 {% block title %}Log In{% endblock %}
-
 {% block content %}
-    <h1>Log in</h1>
-    {% if form.errors  %}
-        <p>Your username and password didnt match. Please try again.</p>
-    {% else %}
-        <p>Please yse the following form to log in.</p>
-    {% endif %}
 
-    <div class="login-form">
-        <form action="{% url 'login' %}" method='post'>
-            {% csrf_token %}
-            {{ form.as_p }}
-            <input type="hidden" name="next" value="{{next}}" />
-            <p><input type="submit" value="Log in "></p>
-        </form>
-    </div>
+    <main class="container">
+        <div class="d-flex flex-column align-items-center my-5">
+            <h1>Log in</h1>
+            {% if form.errors  %}
+                <p class="text-danger my-2">Your username and password did not match. Please try again.</p>
+            {% else %}
+                <p>Please use the following form to log in.</p>
+            {% endif %}
+        </div>
+
+        <div class="mx-auto col-sm-4">
+            <form action="{% url 'login' %}" method='post'>
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3 d-flex flex-column">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+                <input type="hidden" name="next" value="{{next}}" />
+                <div class="d-flex justify-content-center my-5">
+                    <button type="submit" class="btn btn-success btn-md w-50">Login</button>
+                </div>
+            </form>
+        </div>
+    </main>
 
 {% endblock  %}

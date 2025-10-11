@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
 from django.utils.text import slugify
+from django.urls import reverse
 import itertools
 
 class Product(models.Model):
@@ -38,6 +39,9 @@ class Product(models.Model):
     def __str__(self):
         return self.name
 
+    def get_absolute_url(self):
+        return reverse("product-detail", args=[self.slug])
+
     # Overrides save method of product model, fix issue of getting blank slug when saving new product
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -49,4 +53,6 @@ class Product(models.Model):
                 slug = f"{base_slug}-{i}"
             self.slug = slug
         super().save(*args, **kwargs)
+
+
 
