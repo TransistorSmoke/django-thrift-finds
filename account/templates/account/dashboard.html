@@ -3,7 +3,40 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
-    <h1>Dashboard</h1>
-    <p>Welcome to the dashboard</p>
+    <main class="container">
+        <div class="d-flex flex-column align-items-center my-5">
+            <h1>This is Thrift Finds</h1>
+            <h3 class='text-success my-1'>Django Version</h3>
+
+            <div class="d-flex flex-column align-items-center my-5">
+                <p>Good day, <span class="fw-bold text-primary-emphasis">{{user}}<span>!</p>
+                <p>Manage your buy-sell records of the good finds that you found at your local thrift shop.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="">
+                    <h5>Available items in your inventory</h5>
+                    <ul>
+                        {% for item in available_items %}
+                            <li>
+                                Name: {{item.name}}<br>
+                                Price: {% if item.selling_price %} ${{item.selling_price}} {% else %} - {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="">
+                    <h3>Registered users of this app</h3>
+                    <ul>
+                        {% for user in users  %}
+                            <li>{{user}}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </main>
 
 {% endblock  %}

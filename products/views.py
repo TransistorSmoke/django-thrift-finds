@@ -6,7 +6,6 @@ from django.urls import reverse_lazy
 from django import forms
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db.models import QuerySet
-from django.contrib.auth import logout
 
 # FUNCTION-BASED VIEWS
 # --------------------
@@ -82,7 +81,6 @@ class ProductListView(ListView):
     def get_queryset(self) -> QuerySet[any]:
         return Product.objects.filter(creator=self.request.user).order_by("-created")
 
-# class ProductCreateView(DateInputWidgetMixin, LoginRequiredMixin, CreateView):
 class ProductCreateView(InputWidgetStructureMixin, CreateView):
     template_name = "products/add_product.html"
     model = Product
@@ -104,7 +102,6 @@ class ProductCreateView(InputWidgetStructureMixin, CreateView):
         form.instance.creator = self.request.user
         return super().form_valid(form)
 
-# class ProductUpdateView(DateInputWidgetMixin, LoginRequiredMixin, UpdateView):
 class ProductUpdateView(InputWidgetStructureMixin, UpdateView):
     template_name = "products/update_product.html"
     model = Product
