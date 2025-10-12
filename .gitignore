@@ -16,3 +16,9 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Collected static files
+/staticfiles/
+
+# Media files (if large and not using LFS)
+/media/
