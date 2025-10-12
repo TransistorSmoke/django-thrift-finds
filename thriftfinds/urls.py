@@ -9,9 +9,9 @@ from django.urls import include
 from django.views.generic.base import RedirectView
 
 urlpatterns = [
+    path("account/", include("account.urls")),
     path("admin/", admin.site.urls),
     path("products/", include("products.urls")),
-    path("account/", include("account.urls")),
     path("", RedirectView.as_view(pattern_name="dashboard"))
 ]
 
