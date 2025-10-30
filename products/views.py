@@ -129,3 +129,7 @@ class ProductDeleteView(DeleteView):
     model = Product
     success_url = reverse_lazy("products")
     context_object_name = "product"
+
+def product_inventory(request):
+    products = Product.objects.filter(creator=request.user)
+    return render(request, "products/product_inventory.html",  { "products": products })

@@ -25,7 +25,7 @@
             <p><strong>Status:</strong> {{ product.get_status_display }}</p>
 
             <a href="{% url 'update_product' product.pk %}" class="text-decoration-none">
-                <button type="button" class="btn btn-success" style="width: 200px;">Update Details</button>
+                <button type="button" class="btn btn-success" style="width: 200px;">Edit Details</button>
             </a>
 
             <a href="{% url 'products' %}">

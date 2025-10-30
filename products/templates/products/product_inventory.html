@@ -1,0 +1,43 @@
+{% extends "../base.html" %}
+{% load static %}
+
+{% block content %}
+    <main class="container">
+        <div class="d-flex flex-column align-items-center my-5">
+            <h1>Inventory</h1>
+        </div>
+        <div class="container">
+            <table class="table table-hover">
+                <thead class="text-center">
+                    <tr class="table-dark">
+                        <th scope="col">Item</th>
+                        <th scope="col">Buying Price ($)</th>
+                        <th scope="col">Date Bought</th>
+                        <th scope="col">Selling Price ($)</th>
+                        <th scope="col">Date Sold</th>
+                        <th scope="col">Profit/Loss ($)</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% for product in products %}
+                        <tr>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.buying_price}}</td>
+                            <td>{{ product.date_purchased }}</td>
+                            <td>{{ product.selling_price }}</td>
+                            <td>{{ product.date_sold }}</td>
+                            <td>Profit here</td>
+                            <td>Edit | Delete</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+{% endblock  %}
+
+
+
+
